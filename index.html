@@ -616,6 +616,33 @@ table.data-table td.strong{color:var(--ink-900);font-weight:600;}
 .veic-evo-nums{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;}
 .veic-evo-nums .sh-chip b{color:var(--ink-900);}
 @media (max-width:900px){.sh-hero{grid-template-columns:1fr;}.sh-filiais{grid-template-columns:1fr;}.sh-main{flex-direction:column;align-items:flex-start;}}
+
+/* ===== Área do vendedor: filial + cidades ===== */
+.vend-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:0 0 12px;}
+.vend-toolbar .sf-faixas{margin:0;}
+.vend-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11.5px;color:var(--ink-600);}
+.vend-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+.vend-legend .hint{color:var(--ink-400);}
+.lg.ap,.vf-bar .ap{background:#2563EB;} .lg.tb,.vf-bar .tb{background:#7C3AED;} .vf-bar .ot{background:var(--ink-300);}
+.vend-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr)) !important;align-items:stretch;}
+.vend-card{display:flex;flex-direction:column;gap:9px;min-width:0;}
+.vend-card .veic-top-row{align-items:flex-start;gap:8px;}
+.vend-card .ename{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0;overflow-wrap:anywhere;line-height:1.25;}
+.vf-bar{display:flex;height:7px;border-radius:5px;overflow:hidden;background:var(--surface-2);}
+.vf-bar i{display:block;height:100%;}
+.vf-legend{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--ink-600);margin-top:5px;}
+.vf-legend b{color:var(--ink-900);}
+.vf-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.vf-legend .dot.ap{background:#2563EB;} .vf-legend .dot.tb{background:#7C3AED;} .vf-legend .dot.ot{background:var(--ink-300);}
+.vc-cities{display:flex;flex-wrap:wrap;gap:5px;min-width:0;}
+.vc-city{font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;background:var(--surface-2);color:var(--ink-900);border-left:3px solid var(--ink-300);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vc-city.ap{border-left-color:#2563EB;} .vc-city.tb{border-left-color:#7C3AED;}
+.vc-city small{color:var(--ink-600);font-weight:500;margin-left:3px;}
+.vc-more{font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;color:var(--brand-dark);background:var(--brand-light);}
+.vend-card .estats{margin-top:auto;}
+.vend-where{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0 18px 12px;}
+.vend-where .vw{border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+.vend-where .vw h4{margin:0 0 8px;font-size:12px;display:flex;align-items:center;gap:8px;}
 .veic-evo-list{display:flex;flex-direction:column;gap:12px;}
 .veic-evo-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;transition:.15s;}
 .veic-evo-fill.evo-low{background:linear-gradient(90deg,var(--danger),#EF4444);}
@@ -1211,9 +1238,13 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
       <!-- ===================== VENDEDORES ===================== -->
       <section class="view" id="view-vendedores">
         <div class="view-head">
-          <div><h1>Área do vendedor</h1><p>Selecione um vendedor para ver apenas os pedidos da sua carteira.</p></div>
+          <div><h1>Área do vendedor</h1><p>Veja de relance em qual filial cada vendedor atua e quais cidades atende. Clique em um vendedor para ver os pedidos da carteira dele.</p></div>
         </div>
-        <div class="entity-grid" id="vendedorGrid"></div>
+        <div class="vend-toolbar">
+          <div class="sf-faixas" id="vendFilialChips"></div>
+          <div class="vend-legend"><span><i class="lg ap"></i>Apucarana</span><span><i class="lg tb"></i>Terra Boa</span><span class="hint">A barra mostra a proporção de pedidos de cada filial.</span></div>
+        </div>
+        <div class="entity-grid vend-grid" id="vendedorGrid"></div>
         <div id="vendedorDetalhe"></div>
       </section>
 
@@ -2559,25 +2590,59 @@ $('#modalOverlay').addEventListener('click', e=>{ if(e.target.id==='modalOverlay
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeTimeline(); });
 
 /* ---------------- 11) Vendedores ---------------- */
+state.vendFilial = 'todas';
+function vendOrigemKey(e){ const o=origemDaCarga(e); return o==='Apucarana'?'ap':o==='Terra Boa'?'tb':'ot'; }
+function vendCidadesPorFilial(arr){
+  // cidade -> {n, ap, tb, ot}
+  const m = new Map();
+  arr.forEach(e=>{ const c=(e.CIDADE||'').trim(); if(!c) return; if(!m.has(c)) m.set(c,{n:0,ap:0,tb:0,ot:0}); const x=m.get(c); x.n++; x[vendOrigemKey(e)]++; });
+  return m;
+}
 function renderVendedores(list){
   const vend = new Map();
   list.forEach(e=>{
-    if(!vend.has(e.NOME_VENDEDOR)) vend.set(e.NOME_VENDEDOR,{clientes:new Set(),pedidos:0,valor:0,ocorrencias:0,pendentes:0});
+    if(!vend.has(e.NOME_VENDEDOR)) vend.set(e.NOME_VENDEDOR,{clientes:new Set(),pedidos:0,valor:0,ocorrencias:0,pendentes:0,ap:0,tb:0,ot:0,itens:[]});
     const v = vend.get(e.NOME_VENDEDOR);
-    v.clientes.add(e.DS_CLIENTE); v.pedidos++; v.valor+=e.VALOR_NF;
+    v.clientes.add(e.DS_CLIENTE); v.pedidos++; v.valor+=e.VALOR_NF; v[vendOrigemKey(e)]++; v.itens.push(e);
     if(e.STATUS_ENTREGA!=='REALIZADO') v.pendentes++;
   });
+  // chips de filtro por filial
+  const all = Array.from(vend.entries());
+  const cnt = {todas:all.length, ap:all.filter(([,v])=>v.ap>0).length, tb:all.filter(([,v])=>v.tb>0).length, ambas:all.filter(([,v])=>v.ap>0&&v.tb>0).length};
+  const chipsDef = [['todas','Todos'],['ap','Atendem Apucarana'],['tb','Atendem Terra Boa'],['ambas','Atendem as duas']];
+  if(state.vendFilial!=='todas' && !cnt[state.vendFilial]) state.vendFilial='todas';
+  const chipsEl = $('#vendFilialChips');
+  if(chipsEl){
+    chipsEl.innerHTML = chipsDef.map(([k,t])=>`<button type="button" class="${state.vendFilial===k?'active':''}" data-vf="${k}">${t}<small>${cnt[k]}</small></button>`).join('');
+    $$('#vendFilialChips [data-vf]').forEach(b=> b.addEventListener('click', ()=>{ state.vendFilial=b.dataset.vf; render(); }));
+  }
   // Ranking: vendedor com mais pendências primeiro
-  const arr = Array.from(vend.entries()).sort((a,b)=> b[1].pendentes-a[1].pendentes || b[1].valor-a[1].valor);
-  $('#vendedorGrid').innerHTML = arr.map(([name,v])=>`
-    <div class="entity-card ${state.vendedorSel===name?'active':''}" data-vend="${escapeHtml(name)}" role="button" tabindex="0">
-      <div class="veic-top-row"><div class="ename">${name}</div>${vendedorWaBtn(name, true)}</div>
+  const arr = all.filter(([,v])=> state.vendFilial==='todas' || (state.vendFilial==='ambas'? (v.ap>0&&v.tb>0) : v[state.vendFilial]>0))
+                 .sort((a,b)=> b[1].pendentes-a[1].pendentes || b[1].valor-a[1].valor);
+  const card = ([name,v])=>{
+    const tot = v.pedidos||1;
+    const segs = [['ap',v.ap,'Apucarana'],['tb',v.tb,'Terra Boa'],['ot',v.ot,'Outras']].filter(x=>x[1]>0);
+    const bar = `<div class="vf-bar" role="img" aria-label="${segs.map(x=>x[2]+' '+x[1]).join(', ')}">${segs.map(x=>`<i class="${x[0]}" style="width:${x[1]/tot*100}%"></i>`).join('')}</div>`;
+    const leg = `<div class="vf-legend">${segs.map(x=>`<span><span class="dot ${x[0]}"></span>${x[2]} <b>${x[1]}</b></span>`).join('')}</div>`;
+    const cm = Array.from(vendCidadesPorFilial(v.itens).entries()).sort((a,b)=>b[1].n-a[1].n || a[0].localeCompare(b[0],'pt-BR'));
+    const MAXC = 3;
+    const cityClass = x => (x.ap>=x.tb && x.ap>=x.ot) ? 'ap' : (x.tb>=x.ot ? 'tb' : 'ot');
+    const chips = cm.slice(0,MAXC).map(([c,x])=>`<span class="vc-city ${cityClass(x)}" title="${escapeHtml(c)}">${escapeHtml(c)}<small>${x.n}</small></span>`).join('');
+    const rest = cm.length-MAXC;
+    const full = cm.map(([c,x])=>`${c} (${x.n})`).join(', ');
+    const more = rest>0 ? `<span class="vc-more" title="${escapeHtml(full)}">+${rest} cidade${rest>1?'s':''}</span>` : '';
+    return `<div class="entity-card vend-card ${state.vendedorSel===name?'active':''}" data-vend="${escapeHtml(name)}" role="button" tabindex="0" title="${escapeHtml(name)} — cidades: ${escapeHtml(full)}">
+      <div class="veic-top-row"><div class="ename">${escapeHtml(name)}</div>${vendedorWaBtn(name, true)}</div>
+      <div>${bar}${leg}</div>
+      <div class="vc-cities">${chips}${more}</div>
       <div class="estats">
         <div><b>${v.pedidos}</b>pedidos</div>
         <div><b class="${v.pendentes>0?'text-warn':''}">${v.pendentes}</b>pendentes</div>
         <div><b>${v.clientes.size}</b>clientes</div>
       </div>
-    </div>`).join('');
+    </div>`;
+  };
+  $('#vendedorGrid').innerHTML = arr.map(card).join('') || '<div class="empty-state"><h4>Nenhum vendedor nesse filtro</h4><p>Troque a opção acima.</p></div>';
   $$('#vendedorGrid [data-vend]').forEach(b=> b.addEventListener('click', ()=>{
     state.vendedorSel = state.vendedorSel===b.dataset.vend? null : b.dataset.vend;
     state.page=1; render();
@@ -2588,12 +2653,26 @@ function renderVendedores(list){
   const stats = computeDetailStats(meus);
   det.innerHTML = `<div class="panel" style="margin-top:6px;">
     <div class="panel-head"><h3>Pedidos de ${state.vendedorSel}${vendedorWaBtn(state.vendedorSel, true)}</h3><div class="sub">${meus.length} pedidos no filtro atual</div></div>
+    ${vendOndeAtendeHtml(meus)}
     ${renderDetailSummaryHtml(stats)}
     ${statusLegendMini()}
     <div class="table-scroll"><table class="data-table rtbl" style="min-width:0;"><thead><tr><th>Pedido</th><th>NF</th><th>Cliente</th><th>Endereço</th><th>Cidade</th><th>Motorista/Transp.</th><th>Valor</th></tr></thead>
     <tbody>${meus.slice(0,60).map(e=>`<tr data-nf="${e.NR_NF}" style="cursor:pointer;" class="${rowStatusCls(e)}"><td class="mono" data-label="Pedido">${e.PEDIDO}</td><td class="mono" data-label="NF">${e.NR_NF}</td><td data-label="Cliente">${e.DS_CLIENTE}</td><td data-label="Endereço" style="white-space:normal;max-width:200px;">${e.CLIENTE_END||'—'}</td><td data-label="Cidade">${e.CIDADE}/${e.UF}</td><td data-label="Motorista/Transp.">${e.DS_MOTORISTA}${waBtn(e.TELEFONE_MOTORISTA, e.DS_MOTORISTA)} · ${e.DS_TRANSP}</td><td class="strong" data-label="Valor">${BRL(e.VALOR_NF)}</td></tr>`).join('')}</tbody></table></div>
   </div>`;
   $$('#vendedorDetalhe tr[data-nf]').forEach(tr=> tr.addEventListener('click', ()=>openTimeline(tr.dataset.nf)));
+}
+
+
+function vendOndeAtendeHtml(arr){
+  const grupos = {ap:{nome:'Apucarana',itens:[]}, tb:{nome:'Terra Boa',itens:[]}, ot:{nome:'Outras filiais',itens:[]}};
+  arr.forEach(e=> grupos[vendOrigemKey(e)].itens.push(e));
+  const blocos = ['ap','tb','ot'].filter(k=>grupos[k].itens.length).map(k=>{
+    const g = grupos[k], cm = Array.from(vendCidadesPorFilial(g.itens).entries()).sort((a,b)=>b[1].n-a[1].n || a[0].localeCompare(b[0],'pt-BR'));
+    const pend = g.itens.filter(e=>e.STATUS_ENTREGA!=='REALIZADO').length;
+    const badge = k==='ot' ? '<b>Outras filiais</b>' : origemBadge(g.nome);
+    return `<div class="vw"><h4>${badge}<span style="font-weight:600;color:var(--ink-600);">${g.itens.length} pedido${g.itens.length>1?'s':''} · ${pend} pendente${pend===1?'':'s'}</span></h4><div class="vc-cities">${cm.map(([c,x])=>`<span class="vc-city ${k}">${escapeHtml(c)}<small>${x.n}</small></span>`).join('')}</div></div>`;
+  }).join('');
+  return blocos ? `<div class="vend-where">${blocos}</div>` : '';
 }
 
 /* ---------------- 12) Logística ---------------- */
