@@ -556,6 +556,66 @@ table.data-table td.strong{color:var(--ink-900);font-weight:600;}
 .status-pdf-text span{font-size:12px;color:var(--ink-600);}
 .status-pdf-count{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--ink-900);flex:0 0 auto;}
 
+
+/* ===== Status de Entregas: central de acompanhamento ===== */
+.sh-hero{display:grid;grid-template-columns:minmax(300px,1.05fr) 1.6fr;gap:14px;margin-bottom:14px;}
+.sh-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm);}
+.sh-main{display:flex;align-items:center;gap:18px;}
+.sh-ring{position:relative;width:118px;height:118px;flex:0 0 auto;}
+.sh-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+.sh-ring .trk{stroke:var(--surface-2);}
+.sh-ring .val{transition:stroke-dasharray .5s ease;}
+.sh-ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.sh-ring .ctr b{font-family:var(--font-display);font-size:27px;line-height:1;color:var(--ink-900);}
+.sh-ring .ctr span{font-size:10.5px;color:var(--ink-600);margin-top:3px;}
+.sh-nums{flex:1;min-width:0;}
+.sh-nums .t{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-400);margin-bottom:8px;}
+.sh-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.sh-trio div{background:var(--surface-2);border-radius:10px;padding:8px 10px;}
+.sh-trio b{display:block;font-family:var(--font-display);font-size:21px;line-height:1.1;color:var(--ink-900);}
+.sh-trio small{font-size:11px;color:var(--ink-600);}
+.sh-trio .ok b{color:var(--ok);} .sh-trio .pend b{color:var(--warn);}
+.sh-stack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--surface-2);margin-top:10px;}
+.sh-stack i{display:block;height:100%;}
+.sh-stack .a{background:var(--ok);} .sh-stack .b{background:color-mix(in srgb, var(--warn) 70%, transparent);}
+.sh-sub{font-size:11.5px;color:var(--ink-600);margin-top:8px;}
+.sh-filiais{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.sh-fil{cursor:pointer;transition:.15s;position:relative;text-align:left;font:inherit;color:inherit;width:100%;}
+.sh-fil:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.sh-fil.active{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);}
+.sh-fil-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.sh-fil-top .origem-badge{font-size:13px;padding:4px 12px;}
+.sh-flag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;}
+.sh-flag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
+.sh-flag.ok{background:var(--ok-bg);color:var(--ok);}
+.sh-flag.run{background:color-mix(in srgb, var(--brand) 14%, var(--surface));color:var(--brand-dark);}
+.sh-flag.warn{background:var(--warn-bg);color:var(--warn);}
+.sh-flag.bad{background:color-mix(in srgb, var(--danger) 14%, var(--surface));color:var(--danger);}
+.sh-fil-pct{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
+.sh-fil-pct b{font-family:var(--font-display);font-size:30px;line-height:1;color:var(--ink-900);}
+.sh-fil-pct span{font-size:12px;color:var(--ink-600);}
+.sh-fil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;font-size:11.5px;color:var(--ink-600);}
+.sh-fil-grid b{display:block;font-size:15px;color:var(--ink-900);}
+.sh-fil-extra{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+.sh-chip{font-size:11px;font-weight:600;border-radius:7px;padding:4px 8px;background:var(--surface-2);color:var(--ink-600);}
+.sh-chip.warn{background:var(--warn-bg);color:var(--warn);}
+.sh-chip.bad{background:color-mix(in srgb, var(--danger) 12%, var(--surface));color:var(--danger);}
+.sh-all{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:12px;color:var(--ink-600);}
+.sh-all button{border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.sh-all button.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.sf-faixas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
+.sf-faixas button{border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.sf-faixas button small{color:var(--ink-600);font-weight:500;margin-left:4px;}
+.sf-faixas button.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.sf-faixas button.active small{color:rgba(255,255,255,.85);}
+.st-sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px;padding:6px 2px;border-bottom:2px solid var(--line);}
+.st-sec:first-child{margin-top:0;}
+.st-sec-tit{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;}
+.st-sec-tit .origem-badge{font-size:13px;padding:4px 12px;}
+.st-sec-cnt{font-weight:600;color:var(--ink-600);font-size:12.5px;}
+.veic-evo-nums{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;}
+.veic-evo-nums .sh-chip b{color:var(--ink-900);}
+@media (max-width:900px){.sh-hero{grid-template-columns:1fr;}.sh-filiais{grid-template-columns:1fr;}.sh-main{flex-direction:column;align-items:flex-start;}}
 .veic-evo-list{display:flex;flex-direction:column;gap:12px;}
 .veic-evo-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;transition:.15s;}
 .veic-evo-fill.evo-low{background:linear-gradient(90deg,var(--danger),#EF4444);}
@@ -1222,6 +1282,8 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
           <div><h1>Status de Entregas</h1><p>Baixe o relatório do que já foi entregue ou está pendente, e veja a evolução de cada veículo.</p></div>
         </div>
 
+        <div id="statusHero"></div>
+
         <div class="status-pdf-actions">
           <button type="button" class="status-pdf-card status-pdf-ok" id="btnPdfRealizado">
             <div class="status-pdf-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 11.5 11 13.5 15.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></div>
@@ -1236,9 +1298,10 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
         </div>
 
         <div class="panel">
-          <div class="panel-head"><div><h3>Evolução por veículo</h3><div class="sub">Percentual de entregas concluídas e cidades que compõem a carga de cada placa — dos que precisam de mais atenção pros mais adiantados</div></div></div>
+          <div class="panel-head"><div><h3>Evolução por veículo</h3><div class="sub">Separado por filial. Em cada filial, quem precisa de mais atenção aparece primeiro — clique numa placa para ver as cargas dela.</div></div></div>
           <div class="panel-body">
-            <div class="status-overall" id="statusOverall"></div>
+            <div class="status-overall" id="statusOverall" style="display:none;"></div>
+            <div class="sf-faixas" id="statusFaixas"></div>
             <div class="status-veic-search">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               <input type="text" id="veicEvoSearch" placeholder="Buscar por placa...">
@@ -2712,61 +2775,153 @@ function renderBulkBarVeic(){
 }
 
 /* ---------------- Painel de Status de Entregas ---------------- */
+state.statusFilial = 'todas';
+state.statusFaixa = 'todos';
+let statusPlacaGrupo = {};
+function ringSvg(pct){
+  const r=46, c=2*Math.PI*r, d=(Math.max(0,Math.min(100,pct))/100)*c;
+  const col = pct>=80 ? 'var(--ok)' : pct>=40 ? 'var(--warn)' : 'var(--danger)';
+  return `<svg viewBox="0 0 110 110"><circle class="trk" cx="55" cy="55" r="${r}" fill="none" stroke-width="11"/><circle class="val" cx="55" cy="55" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="${d<1?'butt':'round'}" stroke-dasharray="${d} ${c}"/></svg>`;
+}
+function statusFlagFilial(g){
+  if(g.total && g.feitas===g.total) return {cls:'ok', txt:'Concluído'};
+  if(g.feitas===0) return {cls:'bad', txt:'Nenhuma baixa ainda'};
+  if(g.atrasPend>0) return {cls:'warn', txt:'Atenção · dias anteriores'};
+  return {cls:'run', txt:'Em andamento'};
+}
 function renderStatusView(list){
-  const realizadas = list.filter(e=>e.STATUS_ENTREGA==='REALIZADO').length;
-  const pendentes = list.length - realizadas;
-  $('#cntPdfRealizado').textContent = NUM(realizadas);
-  $('#cntPdfPendente').textContent = NUM(pendentes);
-
+  // ---- agrega por veículo ----
   const veic = new Map();
   list.forEach(e=>{
     if(!e.PLACA) return;
-    if(!veic.has(e.PLACA)) veic.set(e.PLACA,{total:0,feitas:0,cidades:new Set(),atrasadas:0,romaneios:new Set(),viagens:new Set(),origens:new Set()});
-    const v = veic.get(e.PLACA); if(origemDaCarga(e)) v.origens.add(origemDaCarga(e));
-    v.total++; if(e.STATUS_ENTREGA==='REALIZADO') v.feitas++;
+    if(!veic.has(e.PLACA)) veic.set(e.PLACA,{total:0,feitas:0,cidades:new Set(),cidadesPend:new Set(),atrasPend:0,romaneios:new Set(),viagens:new Set(),origens:new Set(),orig:{},paradas:new Map(),valorPend:0,valorFeito:0});
+    const v = veic.get(e.PLACA); const og = origemDaCarga(e);
+    if(og){ v.origens.add(og); v.orig[og]=(v.orig[og]||0)+1; }
+    v.total++;
+    const feita = e.STATUS_ENTREGA==='REALIZADO';
+    if(feita){ v.feitas++; v.valorFeito += e.VALOR_NF||0; } else { v.valorPend += e.VALOR_NF||0; if(e.CIDADE) v.cidadesPend.add(e.CIDADE); if(isCargaAtrasada(e)) v.atrasPend++; }
     if(e.CIDADE) v.cidades.add(e.CIDADE);
-    if(isCargaAtrasada(e)) v.atrasadas++;
+    const pk = (e.CD_CLIENTE||e.CNPJ||e.DS_CLIENTE||'')+'|'+(e.NR_ROMANEIO||'');
+    if(!v.paradas.has(pk)) v.paradas.set(pk,{t:0,f:0});
+    const pr = v.paradas.get(pk); pr.t++; if(feita) pr.f++;
     if(e.NR_ROMANEIO) v.romaneios.add(e.NR_ROMANEIO);
     if(e.VIAGEM) v.viagens.add(e.VIAGEM);
   });
+  // estado de cada veículo + filial dominante
+  statusPlacaGrupo = {};
+  const grupos = {'Apucarana':[], 'Terra Boa':[], 'Outras':[]};
+  veic.forEach((v,placa)=>{
+    const ap=v.orig['Apucarana']||0, tb=v.orig['Terra Boa']||0;
+    v.grupo = (ap===0&&tb===0) ? 'Outras' : (tb>ap?'Terra Boa':'Apucarana');
+    v.pct = v.total? Math.round(v.feitas/v.total*100) : 0;
+    v.estado = v.feitas===v.total ? 'concluido' : v.feitas===0 ? 'semBaixa' : 'andamento';
+    v.paradasTot = v.paradas.size; v.paradasOk = Array.from(v.paradas.values()).filter(x=>x.f===x.t).length;
+    statusPlacaGrupo[placa] = v.grupo;
+    grupos[v.grupo].push([placa,v]);
+  });
+  if(state.statusFilial!=='todas' && !grupos[state.statusFilial]?.length) state.statusFilial='todas';
 
-  // 3) Resumo geral do dia + 4) aviso de veículos com pedidos de dias anteriores
-  const pctGeral = list.length ? Math.round((realizadas/list.length)*100) : 0;
-  const veiculosComAtraso = Array.from(veic.values()).filter(v=>v.atrasadas>0).length;
-  const overallEl = $('#statusOverall');
-  if(overallEl){
-    overallEl.innerHTML = `
-      <div class="status-overall-pct">
-        <div class="sop-num">${pctGeral}%</div>
-        <div class="sop-label">do dia concluído<br><span class="sop-sub">${NUM(realizadas)} de ${NUM(list.length)} entregas</span></div>
+  // ---- agregados ----
+  const agg = arr => {
+    const g = {veic:arr.length,total:0,feitas:0,valorPend:0,valorFeito:0,atrasPend:0,semBaixa:0,andamento:0,concluidos:0,paradasTot:0,paradasOk:0,cidadesPend:new Set()};
+    arr.forEach(([,v])=>{ g.total+=v.total; g.feitas+=v.feitas; g.valorPend+=v.valorPend; g.valorFeito+=v.valorFeito; g.atrasPend+=v.atrasPend; g.paradasTot+=v.paradasTot; g.paradasOk+=v.paradasOk; v.cidadesPend.forEach(c=>g.cidadesPend.add(c));
+      if(v.estado==='semBaixa') g.semBaixa++; else if(v.estado==='concluido') g.concluidos++; else g.andamento++; });
+    g.pend = g.total-g.feitas; g.pct = g.total? Math.round(g.feitas/g.total*100):0; return g;
+  };
+  const todos = Array.from(veic.entries());
+  const G = agg(todos);
+
+  // PDFs respeitam a filial escolhida
+  const noEscopo = e => state.statusFilial==='todas' || statusPlacaGrupo[e.PLACA]===state.statusFilial;
+  const escopo = list.filter(noEscopo);
+  $('#cntPdfRealizado').textContent = NUM(escopo.filter(e=>e.STATUS_ENTREGA==='REALIZADO').length);
+  $('#cntPdfPendente').textContent  = NUM(escopo.filter(e=>e.STATUS_ENTREGA!=='REALIZADO').length);
+
+  // ---- HERO ----
+  const pctFeitas = G.total? (G.feitas/G.total*100):0;
+  const filCard = nome => {
+    const arr = grupos[nome]; if(!arr.length) return '';
+    const g = agg(arr), fl = statusFlagFilial(g);
+    return `<button type="button" class="sh-card sh-fil ${state.statusFilial===nome?'active':''}" data-fil="${nome}" title="Clique para ver só ${nome}">
+      <div class="sh-fil-top">${nome==='Outras'?'<b>Outras filiais</b>':origemBadge(nome)}<span class="sh-flag ${fl.cls}">${fl.txt}</span></div>
+      <div class="sh-fil-pct"><b>${g.pct}%</b><span>${NUM(g.feitas)} baixadas · ${NUM(g.pend)} faltam · ${NUM(g.total)} NFs</span></div>
+      <div class="sh-stack"><i class="a" style="width:${g.total?g.feitas/g.total*100:0}%"></i><i class="b" style="width:${g.total?g.pend/g.total*100:0}%"></i></div>
+      <div class="sh-fil-grid">
+        <div><b>${g.veic}</b>veículo${g.veic>1?'s':''}</div>
+        <div><b>${g.paradasOk}/${g.paradasTot}</b>paradas feitas</div>
+        <div><b>${BRL(g.valorPend)}</b>a baixar</div>
       </div>
-      ${veiculosComAtraso>0 ? `<div class="status-overall-alert">⚠️ ${veiculosComAtraso} veículo${veiculosComAtraso>1?'s':''} ainda com pedido${veiculosComAtraso>1?'s':''} de dias anteriores</div>` : ''}
-    `;
+      <div class="sh-fil-extra">
+        <span class="sh-chip">${g.concluidos} concluído${g.concluidos===1?'':'s'}</span>
+        <span class="sh-chip">${g.andamento} em andamento</span>
+        ${g.semBaixa?`<span class="sh-chip bad">${g.semBaixa} sem nenhuma baixa</span>`:''}
+        ${g.atrasPend?`<span class="sh-chip warn">⚠ ${g.atrasPend} pedido${g.atrasPend>1?'s':''} de dias anteriores</span>`:''}
+      </div></button>`;
+  };
+  const hero = $('#statusHero');
+  if(hero){
+    hero.innerHTML = `<div class="sh-hero">
+      <div class="sh-card"><div class="sh-main">
+        <div class="sh-ring">${ringSvg(G.pct)}<div class="ctr"><b>${G.pct}%</b><span>concluído</span></div></div>
+        <div class="sh-nums"><div class="t">Notas fiscais hoje</div>
+          <div class="sh-trio"><div class="ok"><b>${NUM(G.feitas)}</b><small>baixadas</small></div><div class="pend"><b>${NUM(G.pend)}</b><small>faltam</small></div><div><b>${NUM(G.total)}</b><small>no total</small></div></div>
+          <div class="sh-stack"><i class="a" style="width:${pctFeitas}%"></i><i class="b" style="width:${100-pctFeitas}%"></i></div>
+          <div class="sh-sub">${NUM(G.paradasOk)} de ${NUM(G.paradasTot)} paradas (clientes) concluídas · ${BRL(G.valorFeito)} baixados · ${BRL(G.valorPend)} a baixar</div>
+        </div></div></div>
+      <div class="sh-filiais">${filCard('Apucarana')}${filCard('Terra Boa')}${filCard('Outras')}</div>
+    </div>
+    <div class="sh-all"><span>Clique em uma filial para acompanhar só o procedimento dela.</span><button type="button" class="${state.statusFilial==='todas'?'active':''}" data-fil="todas">Ver todas as filiais</button></div>`;
+    $$('#statusHero [data-fil]').forEach(b=> b.addEventListener('click', ()=>{
+      state.statusFilial = (b.dataset.fil!=='todas' && state.statusFilial===b.dataset.fil) ? 'todas' : b.dataset.fil;
+      renderStatusView(list);
+    }));
   }
 
-  // 2) Ordena de quem precisa de mais atenção (menor %) pra quem já está mais adiantado
-  let arr = Array.from(veic.entries()).sort((a,b)=> (a[1].feitas/a[1].total) - (b[1].feitas/b[1].total));
+  // ---- faixas (chips) ----
+  const base = state.statusFilial==='todas' ? todos : grupos[state.statusFilial];
+  const cont = {todos:base.length, semBaixa:0, andamento:0, concluido:0, atraso:0};
+  base.forEach(([,v])=>{ cont[v.estado]++; if(v.atrasPend>0) cont.atraso++; });
+  const faixas = [['todos','Todos'],['semBaixa','Sem nenhuma baixa'],['andamento','Em andamento'],['concluido','Concluídos'],['atraso','Com pedidos de dias anteriores']];
+  if(!cont[state.statusFaixa] && state.statusFaixa!=='todos') state.statusFaixa='todos';
+  const fb = $('#statusFaixas');
+  if(fb){
+    fb.innerHTML = faixas.map(([k,t])=>`<button type="button" class="${state.statusFaixa===k?'active':''}" data-faixa="${k}">${t}<small>${cont[k]}</small></button>`).join('');
+    $$('#statusFaixas [data-faixa]').forEach(b=> b.addEventListener('click', ()=>{ state.statusFaixa=b.dataset.faixa; renderStatusView(list); }));
+  }
 
-  // 5) Filtro de busca por placa
+  // ---- lista por filial ----
   const searchVal = norm(($('#veicEvoSearch')?.value || '').trim());
-  if(searchVal) arr = arr.filter(([placa]) => norm(placa).includes(searchVal));
-
-  $('#veiculoEvolucaoList').innerHTML = arr.map(([placa,v])=>{
-    const pct = Math.round((v.feitas/v.total)*100);
+  const passa = ([placa,v]) => {
+    if(searchVal && !norm(placa).includes(searchVal)) return false;
+    if(state.statusFaixa==='atraso') return v.atrasPend>0;
+    if(state.statusFaixa!=='todos' && v.estado!==state.statusFaixa) return false;
+    return true;
+  };
+  const card = ([placa,v])=>{
     const cidadesTxt = Array.from(v.cidades).sort((a,b)=>a.localeCompare(b,'pt-BR')).join(' · ');
     const romaneiosTxt = joinComMais(Array.from(v.romaneios));
     const viagensTxt = joinComMais(Array.from(v.viagens));
     const placaLinha = `${placa}${romaneiosTxt?` - ROMANEIO: ${romaneiosTxt}`:''}${viagensTxt?` - VIAGEM: ${viagensTxt}`:''}`;
-    // 1) Cor do progresso: vermelho < 40%, amarelo 40-80%, verde acima de 80%
-    const corClasse = pct>=80 ? 'evo-high' : pct>=40 ? 'evo-mid' : 'evo-low';
+    const corClasse = v.pct>=80 ? 'evo-high' : v.pct>=40 ? 'evo-mid' : 'evo-low';
+    const fl = v.estado==='concluido' ? ['ok','Concluído'] : v.estado==='semBaixa' ? ['bad','Sem baixa'] : ['run','Em andamento'];
     return `<div class="veic-evo-card" data-veic="${escapeHtml(placa)}" role="button" tabindex="0" title="Ver cargas da placa ${escapeHtml(placa)}">
-      <div class="veic-evo-top"><span class="veic-evo-left"><span class="mono strong veic-evo-placa">${escapeHtml(placaLinha)}</span>${Array.from(v.origens).sort().map(origemBadge).join('')}</span><span class="veic-evo-pct">${v.feitas} de ${v.total} entregues · ${pct}%</span></div>
-      <div class="veic-evo-bar"><div class="veic-evo-fill ${corClasse}" style="width:${pct}%"></div></div>
+      <div class="veic-evo-top"><span class="veic-evo-left"><span class="mono strong veic-evo-placa">${escapeHtml(placaLinha)}</span>${Array.from(v.origens).sort().map(origemBadge).join('')}<span class="sh-flag ${fl[0]}">${fl[1]}</span></span><span class="veic-evo-pct">${v.pct}%</span></div>
+      <div class="veic-evo-bar"><div class="veic-evo-fill ${corClasse}" style="width:${v.pct}%"></div></div>
+      <div class="veic-evo-nums"><span class="sh-chip"><b>${v.feitas}</b> baixadas</span><span class="sh-chip"><b>${v.total-v.feitas}</b> faltam</span><span class="sh-chip">paradas <b>${v.paradasOk}/${v.paradasTot}</b></span><span class="sh-chip">${BRL(v.valorPend)} a baixar</span></div>
       <div class="veic-evo-cidades"><span>Cidades da carga:</span>${escapeHtml(cidadesTxt || '—')}</div>
-      ${v.atrasadas>0 ? `<div class="veic-evo-atraso">⚠️ ${v.atrasadas} pedido${v.atrasadas>1?'s':''} de dias anteriores</div>` : ''}
+      ${v.atrasPend>0 ? `<div class="veic-evo-atraso">⚠️ ${v.atrasPend} pedido${v.atrasPend>1?'s':''} de dias anteriores</div>` : ''}
     </div>`;
-  }).join('') || `<div class="empty-state"><h4>${searchVal? 'Nenhuma placa encontrada' : 'Nenhum veículo no filtro atual'}</h4><p>${searchVal? 'Confira se digitou a placa certa.' : 'Ajuste os filtros para ver a evolução das entregas.'}</p></div>`;
-  $$('#veiculoEvolucaoList [data-veic]').forEach(card=> card.addEventListener('click', ()=> goToVeiculo(card.dataset.veic, 'status')));
+  };
+  const sec = nome => {
+    if(state.statusFilial!=='todas' && state.statusFilial!==nome) return '';
+    const arr = grupos[nome].filter(passa).sort((a,b)=> a[1].pct-b[1].pct || b[1].total-a[1].total || a[0].localeCompare(b[0]));
+    if(!arr.length) return '';
+    const g = agg(arr);
+    return `<div class="st-sec"><div class="st-sec-tit">${nome==='Outras'?'Outras filiais':origemBadge(nome)}<span class="st-sec-cnt">${arr.length} veículo${arr.length>1?'s':''} · ${NUM(g.feitas)} baixadas · ${NUM(g.pend)} faltam</span></div></div>` + arr.map(card).join('');
+  };
+  const htmlLista = sec('Apucarana')+sec('Terra Boa')+sec('Outras');
+  $('#veiculoEvolucaoList').innerHTML = htmlLista || `<div class="empty-state"><h4>${searchVal? 'Nenhuma placa encontrada' : 'Nenhum veículo nesse filtro'}</h4><p>${searchVal? 'Confira se digitou a placa certa.' : 'Troque a filial ou o filtro acima.'}</p></div>`;
+  $$('#veiculoEvolucaoList [data-veic]').forEach(c=> c.addEventListener('click', ()=> goToVeiculo(c.dataset.veic, 'status')));
 }
 const veicEvoSearchInput = document.getElementById('veicEvoSearch');
 if(veicEvoSearchInput) veicEvoSearchInput.addEventListener('input', ()=>{ if(state.view==='status') render(); });
@@ -2896,7 +3051,7 @@ function toReportRow(e){
 }
 
 function exportStatusPdf(status){
-  const rows = ENTREGAS.filter(e=>e.STATUS_ENTREGA===status);
+  const rows = ENTREGAS.filter(e=>e.STATUS_ENTREGA===status && (state.statusFilial==='todas' || statusPlacaGrupo[e.PLACA]===state.statusFilial));
   if(!rows.length){ toast('Nenhuma carga nesse status para exportar'); return; }
   const titulo = status==='REALIZADO'? 'Relatório de Entregas Realizadas' : 'Relatório de Entregas Pendentes';
   const subtitulo = `${rotuloOrigens(rows)} · Gerado em ${fmtDate(REF_DATE)} · ${rows.length} carga(s)`;
