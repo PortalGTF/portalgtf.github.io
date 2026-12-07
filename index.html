@@ -721,6 +721,13 @@ html.dark .origem-ap{color:#7FB0FF;}
 .base-flag small{font-weight:500;color:var(--ink-600);}
 #tblHist td{word-break:break-word;white-space:normal;}
 @media (max-width:760px){#tblHist{table-layout:auto !important;}}
+
+.veic-sec{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 2px;padding:8px 2px;border-bottom:2px solid var(--line);}
+.veic-sec:first-child{margin-top:0;}
+.veic-sec-tit{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--ink-900);}
+.veic-sec-tit .origem-badge{font-size:13px;padding:4px 12px;}
+.veic-sec-cnt{font-weight:600;color:var(--ink-600);font-size:12.5px;}
+.veic-sec-az{font-size:11.5px;color:var(--ink-400);white-space:nowrap;}
 .hist-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
 .hist-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;}
 .hist-chip small{color:var(--ink-600);font-weight:500;margin-left:4px;}
@@ -2599,16 +2606,16 @@ function renderVeiculos(list){
   const veic = new Map();
   list.forEach(e=>{
     if(!e.PLACA) return;
-    if(!veic.has(e.PLACA)) veic.set(e.PLACA,{cargas:0,cidades:new Set(),tipo:e.TP_VEICULO,motoristas:new Set(),transp:new Set(),telefone:null,pendentes:0,atrasadasPend:0,romaneios:new Set(),viagens:new Set(),origens:new Set()});
-    const v = veic.get(e.PLACA); v.cargas++; if(isCargaAtrasada(e) && e.STATUS_ENTREGA!=='REALIZADO') v.atrasadasPend++; if(origemDaCarga(e)) v.origens.add(origemDaCarga(e)); v.cidades.add(e.CIDADE); v.motoristas.add(e.DS_MOTORISTA); v.transp.add(e.DS_TRANSP);
+    if(!veic.has(e.PLACA)) veic.set(e.PLACA,{cargas:0,cidades:new Set(),tipo:e.TP_VEICULO,motoristas:new Set(),transp:new Set(),telefone:null,pendentes:0,atrasadasPend:0,romaneios:new Set(),viagens:new Set(),origens:new Set(),orig:{}});
+    const v = veic.get(e.PLACA); v.cargas++; if(isCargaAtrasada(e) && e.STATUS_ENTREGA!=='REALIZADO') v.atrasadasPend++; if(origemDaCarga(e)){ v.origens.add(origemDaCarga(e)); v.orig[origemDaCarga(e)]=(v.orig[origemDaCarga(e)]||0)+1; } v.cidades.add(e.CIDADE); v.motoristas.add(e.DS_MOTORISTA); v.transp.add(e.DS_TRANSP);
     if(!v.telefone && e.TELEFONE_MOTORISTA) v.telefone = e.TELEFONE_MOTORISTA;
     if(e.STATUS_ENTREGA!=='REALIZADO') v.pendentes++;
     if(e.NR_ROMANEIO) v.romaneios.add(e.NR_ROMANEIO);
     if(e.VIAGEM) v.viagens.add(e.VIAGEM);
   });
   $('#cntVeiculos').textContent = veic.size;
-  // Ranking: veículo com mais pendências primeiro
-  $('#veiculoGrid').innerHTML = Array.from(veic.entries()).sort((a,b)=> b[1].pendentes-a[1].pendentes || b[1].cargas-a[1].cargas).map(([placa,v])=>{
+  // Separação por filial (Apucarana em cima, Terra Boa embaixo) e placas em ordem A–Z
+  const cardVeic = ([placa,v])=>{
     const motoristaPrincipal = Array.from(v.motoristas)[0] || '';
     const romTxt = joinComMais(Array.from(v.romaneios), 3);
     const viagemTxt = joinComMais(Array.from(v.viagens), 3);
@@ -2620,7 +2627,21 @@ function renderVeiculos(list){
       <div style="font-size:11px;color:var(--ink-400);margin:2px 0 8px;">${v.tipo} · ${Array.from(v.motoristas).slice(0,1).join('')}${v.motoristas.size>1?` +${v.motoristas.size-1}`:''}</div>
       <div class="estats"><div><b>${v.cargas}</b>cargas</div><div><b class="${v.pendentes>0?'text-warn':''}">${v.pendentes}</b>pendentes</div><div><b>${v.cidades.size}</b>cidades</div></div>
     </div>`;
-  }).join('') || `<div class="empty-state"><h4>Nenhum veículo no filtro atual</h4><p>Ajuste os filtros para ver as placas que saíram com carga.</p></div>`;
+  };
+  const grupos = {'Apucarana':[], 'Terra Boa':[], 'Outras':[]};
+  Array.from(veic.entries()).forEach(([placa,v])=>{
+    const ap = v.orig['Apucarana']||0, tb = v.orig['Terra Boa']||0;
+    const g = (ap===0 && tb===0) ? 'Outras' : (tb>ap ? 'Terra Boa' : 'Apucarana');
+    grupos[g].push([placa,v]);
+  });
+  const secHtml = (nome, arr)=>{
+    if(!arr.length) return '';
+    arr.sort((x,y)=> x[0].localeCompare(y[0],'pt-BR',{numeric:true}));
+    const pend = arr.reduce((t,[,v])=>t+v.pendentes,0);
+    const badge = nome==='Outras' ? `<span class="veic-sec-nome">Outras filiais</span>` : origemBadge(nome);
+    return `<div class="veic-sec"><div class="veic-sec-tit">${badge}<span class="veic-sec-cnt">${arr.length} veículo${arr.length>1?'s':''} · ${NUM(pend)} pendente${pend===1?'':'s'}</span></div><span class="veic-sec-az">Placas de A a Z</span></div>` + arr.map(cardVeic).join('');
+  };
+  $('#veiculoGrid').innerHTML = (secHtml('Apucarana',grupos['Apucarana']) + secHtml('Terra Boa',grupos['Terra Boa']) + secHtml('Outras',grupos['Outras'])) || `<div class="empty-state"><h4>Nenhum veículo no filtro atual</h4><p>Ajuste os filtros para ver as placas que saíram com carga.</p></div>`;
   $$('#veiculoGrid [data-veic]').forEach(b=> b.addEventListener('click', ()=>{
     state.veiculoSel = state.veiculoSel===b.dataset.veic? null : b.dataset.veic; state.page=1; render();
   }));
