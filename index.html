@@ -825,6 +825,21 @@ html.dark .origem-ap{color:#7FB0FF;}
 .hist-chip.active small{color:rgba(255,255,255,.8);}
 tr.row-pend{background:color-mix(in srgb, var(--warn) 9%, var(--surface));}
 tr.row-pend td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(--warn) 55%, transparent);}
+tr.row-refat{background:color-mix(in srgb, var(--danger) 12%, var(--surface));}
+tr.row-refat td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(--danger) 70%, transparent);}
+table.data-table tbody tr.row-refat:hover{background:color-mix(in srgb, var(--danger) 18%, var(--surface));}
+.entrega-pill.st-refat{display:inline-flex;align-items:center;gap:6px;background:var(--danger-bg);color:var(--danger);border:1px solid color-mix(in srgb, var(--danger) 35%, transparent);}
+.status-swatch.refat{background:color-mix(in srgb, var(--danger) 22%, var(--surface));border-left:3px solid color-mix(in srgb, var(--danger) 70%, transparent);}
+.refat-info{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--danger-bg);border:1px solid color-mix(in srgb, var(--danger) 30%, transparent);color:var(--ink-900);font-size:12.5px;line-height:1.55;}
+.refat-info b{color:var(--danger);display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px;}
+.refat-info .ln{display:block;word-break:break-word;}
+.rf-field{display:block;margin:0 0 10px;}
+.rf-field>span{display:block;font-size:11.5px;font-weight:600;color:var(--ink-600);margin-bottom:4px;}
+.rf-field input,.rf-field select,.rf-field textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;background:var(--surface-2);color:var(--ink-900);}
+.rf-field textarea{min-height:64px;resize:vertical;}
+.rf-row{display:flex;gap:10px;}.rf-row .rf-field{flex:1;min-width:0;}
+.rf-actions{display:flex;gap:8px;margin-top:6px;}.rf-actions .btn{flex:1;justify-content:center;}
+.rf-err{color:var(--danger);font-size:12px;margin:0 0 8px;display:none;}
 tr.row-ok{background:color-mix(in srgb, var(--ok) 9%, var(--surface));}
 tr.row-ok td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(--ok) 55%, transparent);}
 table.data-table tbody tr.row-pend:hover{background:color-mix(in srgb, var(--warn) 14%, var(--surface));}
@@ -835,6 +850,7 @@ table.data-table tbody tr.row-ok:hover{background:color-mix(in srgb, var(--ok) 1
 .status-swatch.pend{background:color-mix(in srgb, var(--warn) 18%, var(--surface));border-left:3px solid color-mix(in srgb, var(--warn) 60%, transparent);}
 .status-swatch.ok{background:color-mix(in srgb, var(--ok) 18%, var(--surface));border-left:3px solid color-mix(in srgb, var(--ok) 60%, transparent);}
 tr.row-atrasada{background:color-mix(in srgb, var(--warn) 6%, var(--surface));}
+.delivery-card.dc-refat{background:color-mix(in srgb, var(--danger) 10%, var(--surface));border-color:color-mix(in srgb, var(--danger) 55%, transparent);box-shadow:inset 4px 0 0 var(--danger);}
 table.data-table tbody tr.row-atrasada:hover{background:color-mix(in srgb, var(--warn) 11%, var(--surface));}
 tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(--warn) 55%, transparent);}
 .atrasada-legend{
@@ -903,6 +919,7 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
   table.rtbl tr{margin-bottom:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);box-shadow:var(--shadow-sm);}
   table.rtbl tr.row-pend{border-left:3px solid color-mix(in srgb, var(--warn) 55%, transparent);background:color-mix(in srgb, var(--warn) 9%, var(--surface));}
   table.rtbl tr.row-ok{border-left:3px solid color-mix(in srgb, var(--ok) 55%, transparent);background:color-mix(in srgb, var(--ok) 9%, var(--surface));}
+  table.rtbl tr.row-refat{border-left:3px solid color-mix(in srgb, var(--danger) 70%, transparent);background:color-mix(in srgb, var(--danger) 12%, var(--surface));}
   table.rtbl tr.row-atrasada{border-left:3px solid color-mix(in srgb, var(--warn) 55%, transparent);}
   table.rtbl tr:last-child{margin-bottom:0;}
   table.rtbl td{
@@ -1072,7 +1089,7 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
       <button class="nav-item" data-view="redes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="18" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 7.2 10.5 16M15.8 7.2 13.5 16M8.6 6h6.8" stroke="currentColor" stroke-width="1.7"/></svg>Redes<span class="cnt" id="cntRedes">0</span></button>
       <button class="nav-item" data-view="veiculos"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 16V6a1 1 0 0 1 1-1h9v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 9h4l4 4v3h-8V9Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.6" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="17" r="1.6" stroke="currentColor" stroke-width="1.7"/></svg>Veículos<span class="cnt" id="cntVeiculos">0</span></button>
       <button class="nav-item" data-view="status"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 11.5 11 13.5 15.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg>Status de Entregas</button>
-      <button class="nav-item" data-view="historico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico (30 dias)</button>
+      <button class="nav-item" data-view="historico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico (90 dias)</button>
 
       <div class="filters-wrap" id="filtersWrap">
         <div class="filters-head"><span>Filtros</span><button id="clearFiltersBtn">Limpar</button></div>
@@ -1300,7 +1317,7 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
             <!-- ===================== HISTÓRICO ===================== -->
       <section class="view" id="view-historico">
         <div class="view-head">
-          <div><h1>Histórico de cargas</h1><p>Cargas dos últimos 30 dias, guardadas automaticamente (abre com os 10 mais recentes para ser rápido). Use a busca do topo (NF, cliente, placa…) ou escolha o dia em que a carga entrou na planilha.</p></div>
+          <div><h1>Histórico de cargas</h1><p>Cargas dos últimos 90 dias, guardadas automaticamente (abre com os 10 mais recentes para ser rápido). Use a busca do topo (NF, cliente, placa…) ou escolha o dia em que a carga entrou na planilha.</p></div>
         </div>
         <div class="hist-chips" id="histChips"></div>
         <div class="panel">
@@ -1432,11 +1449,13 @@ function buildEntregas(raw){
         CIF_FOB:r.CIF_FOB, DT_EMISSAO_NF:r.DT_EMISSAO_NF, DT_FORMACAO:r.DT_FORMACAO, VALOR_NF:r.VALOR_NF,
         NOME_VENDEDOR:r.NOME_VENDEDOR, COND_PGTO_CLIENTE:r.COND_PGTO_CLIENTE, OBSERVACAO_PEDIDO:r.OBSERVACAO_PEDIDO,
         REDE:r.REDE, STATUS_ENTREGA: r.STATUS_ENTREGA==='REALIZADO' ? 'REALIZADO' : 'PENDENTE',
-        BAIXA_CANHOTO:null, valorFinanceiroBaixado:0
+        BAIXA_CANHOTO:null, valorFinanceiroBaixado:0,
+        REFAT: r.REFATURADO ? (r.REFAT_OBS||'Refaturado') : ''
       });
     }
     const e = map.get(key);
     if(r.STATUS_ENTREGA==='REALIZADO') e.STATUS_ENTREGA = 'REALIZADO'; // basta uma linha da nota estar realizada
+    if(r.REFATURADO) e.REFAT = r.REFAT_OBS || e.REFAT || 'Refaturado';
     if(r.BAIXA_CANHOTO) e.BAIXA_CANHOTO = r.BAIXA_CANHOTO; // qualquer linha com baixa marca a NF como baixada
     if(r.BAIXA_FINANCEIRO && r.VALOR_FINANCEIRO && Math.abs(r.BAIXA_FINANCEIRO - r.VALOR_FINANCEIRO) < 0.02){
       e.valorFinanceiroBaixado += r.VALOR_FINANCEIRO;
@@ -1459,9 +1478,9 @@ function lerMarcacoesLocais(){
 function salvarMarcacoesLocais(m){
   try{ localStorage.setItem('portalMarcacoesLocais', JSON.stringify(m)); }catch(e){}
 }
-function registrarMarcacaoLocal(nf, status){
+function registrarMarcacaoLocal(nf, status, refat){
   const m = lerMarcacoesLocais();
-  m[String(nf)] = {status: status, ts: Date.now()};
+  m[String(nf)] = {status: status, refat: refat||'', ts: Date.now()};
   salvarMarcacoesLocais(m);
 }
 function aplicarMarcacoesLocais(lista){
@@ -1473,8 +1492,8 @@ function aplicarMarcacoesLocais(lista){
   lista.forEach(e=>{
     const o = m[String(e.NR_NF)];
     if(!o) return;
-    if(e.STATUS_ENTREGA === o.status){ delete m[String(e.NR_NF)]; mudou = true; } // planilha já confirmou
-    else e.STATUS_ENTREGA = o.status;
+    if(e.STATUS_ENTREGA === o.status && !!e.REFAT === !!o.refat){ delete m[String(e.NR_NF)]; mudou = true; } // planilha já confirmou
+    else { e.STATUS_ENTREGA = o.status; e.REFAT = o.refat||''; }
   });
   if(mudou) salvarMarcacoesLocais(m);
 }
@@ -1667,7 +1686,10 @@ function waBtn(phone, name, showLabel){
   const label = showLabel? '<span>WhatsApp</span>' : '';
   return `<a href="https://wa.me/${num}" target="_blank" rel="noopener" class="${cls}" title="${escapeHtml(title)}" onclick="event.stopPropagation()"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.06 14.24c-.21.6-1.24 1.15-1.71 1.19-.46.05-.87.22-2.94-.61-2.49-1-4.06-3.55-4.19-3.71-.12-.17-1-1.33-1-2.54 0-1.21.64-1.8.86-2.05.22-.24.49-.3.65-.3.16 0 .33 0 .47.01.15.01.35-.06.55.42.21.5.71 1.73.77 1.86.06.13.1.28.02.45-.08.17-.13.28-.25.43-.13.15-.27.34-.38.46-.13.13-.26.28-.11.54.15.27.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.27.13.42.11.58-.07.16-.17.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.58.75 1.85.88.27.13.45.2.51.31.07.12.07.68-.14 1.29z"/></svg>${label}</a>`;
 }
-function entregaBadge(status){
+function entregaBadge(status, e){
+  if(e && e.REFAT){
+    return `<span class="entrega-pill st-refat" title="${escapeHtml(e.REFAT)}"><span class="entrega-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 0 0-14.5-4.6M4 13a8 8 0 0 0 14.5 4.6M5 3v4h4M19 21v-4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Refaturado</span>`;
+  }
   const done = status==='REALIZADO';
   if(done){
     return `<span class="entrega-pill st-entregue"><span class="entrega-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="m7.5 12.3 3.2 3.2L17 8.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Entregue</span>`;
@@ -1970,9 +1992,9 @@ function joinComMais(arr, max=6){
   return ordenado.slice(0,max).join(' · ') + ` · +${ordenado.length-max} mais`;
 }
 function statusLegendMini(){
-  return `<div class="status-legend"><span class="it"><span class="status-swatch pend"></span>Laranja = entrega pendente</span><span class="it"><span class="status-swatch ok"></span>Verde = entrega realizada</span></div>`;
+  return `<div class="status-legend"><span class="it"><span class="status-swatch pend"></span>Laranja = entrega pendente</span><span class="it"><span class="status-swatch ok"></span>Verde = entrega realizada</span><span class="it"><span class="status-swatch refat"></span>Vermelho = refaturado</span></div>`;
 }
-function rowStatusCls(e){ return e.STATUS_ENTREGA==='REALIZADO' ? 'row-ok' : 'row-pend'; }
+function rowStatusCls(e){ return e.REFAT ? 'row-refat' : (e.STATUS_ENTREGA==='REALIZADO' ? 'row-ok' : 'row-pend'); }
 function atrasadaLegendMini(list){
   if(!list.some(isCargaAtrasada)) return '';
   return `<div class="atrasada-legend" style="display:flex;margin:10px 0 0;"><span class="atrasada-swatch"></span>Fundo destacado = carga formada em um dia anterior ao mais recente</div>`;
@@ -2051,7 +2073,7 @@ function sortByUrgencia(list){
 
 function buildDeliveryCard(e){
   const sel = isAdminMode()? `<label class="dc-select" onclick="event.stopPropagation()"><input type="checkbox" class="row-select" data-nf="${e.NR_NF}" ${state.selectedNFs.has(String(e.NR_NF))?'checked':''}></label>` : '';
-  const atrasadaCls = isCargaAtrasada(e) ? ' dc-atrasada' : '';
+  const atrasadaCls = e.REFAT ? ' dc-refat' : (isCargaAtrasada(e) ? ' dc-atrasada' : '');
   return `
     <div class="delivery-card${atrasadaCls}" data-nf="${e.NR_NF}">
       <div class="dc-top">
@@ -2061,7 +2083,7 @@ function buildDeliveryCard(e){
         <div class="dc-tag">Romaneio<b>${e.NR_ROMANEIO}</b></div>
         ${e.VIAGEM?`<div class="dc-tag">Viagem<b>${e.VIAGEM}</b></div>`:''}
         ${origemDaCarga(e)?`<div class="dc-tag">Origem<b style="font-family:var(--font-body);">${origemBadge(origemDaCarga(e))}</b></div>`:''}
-        <div style="margin-left:auto;">${entregaBadge(e.STATUS_ENTREGA)}</div>
+        <div style="margin-left:auto;">${entregaBadge(e.STATUS_ENTREGA, e)}</div>
       </div>
       <div class="dc-cliente">
         <div class="dc-vendedor">${e.NOME_VENDEDOR}${vendedorWaBtn(e.NOME_VENDEDOR)}</div>
@@ -2198,10 +2220,10 @@ function renderTable(list){
       <h4>Nenhuma carga encontrada</h4><p>Ajuste a pesquisa ou remova alguns filtros para ver mais resultados.</p></div>`;
   } else {
     tbody.innerHTML = pageItems.map(e=>`
-      <tr data-nf="${e.NR_NF}" class="${isCargaAtrasada(e)?'row-atrasada':''}">
+      <tr data-nf="${e.NR_NF}" class="${e.REFAT?'row-refat':(isCargaAtrasada(e)?'row-atrasada':'')}">
         <td class="col-sel" onclick="event.stopPropagation()"><input type="checkbox" class="row-select" data-nf="${e.NR_NF}" ${state.selectedNFs.has(String(e.NR_NF))?'checked':''}></td>
         <td style="white-space:normal;max-width:80px;"><div class="cell-multi"><span class="l1 mono">${e.PEDIDO}</span><span class="l2">NF ${e.NR_NF} · Rom. ${e.NR_ROMANEIO}</span>${e.VIAGEM?`<span class="l2">Viagem ${e.VIAGEM}</span>`:''}<span style="margin-top:3px;">${origemBadge(origemDaCarga(e))}</span></div></td>
-        <td>${entregaBadge(e.STATUS_ENTREGA)}</td>
+        <td>${entregaBadge(e.STATUS_ENTREGA, e)}</td>
         <td style="white-space:normal;max-width:108px;"><div class="cell-multi"><span class="l0">${e.NOME_VENDEDOR}${vendedorWaBtn(e.NOME_VENDEDOR)}</span><span class="l1">${e.DS_CLIENTE}${e.temObservacao?` <span title="${escapeHtml(e.OBSERVACAO_PEDIDO)}" style="cursor:help;">📝</span>`:''}</span><span class="l2">Cód: ${e.CD_CLIENTE}${e.REDE?(' · '+e.REDE):''}</span></div></td>
         <td style="white-space:normal;max-width:102px;"><div class="cell-multi"><span class="l1" style="font-weight:500;">${e.CLIENTE_END||'—'}</span><span class="l2">${e.CIDADE} / ${e.UF}</span></div></td>
         <td style="white-space:normal;max-width:113px;"><div class="cell-multi"><span class="l1">${e.DS_MOTORISTA}${waBtn(e.TELEFONE_MOTORISTA, e.DS_MOTORISTA)}</span><span class="l2">${e.DS_TRANSP}</span><span class="l2 mono">${e.PLACA} · ${e.TP_VEICULO}</span></div></td>
@@ -2330,12 +2352,15 @@ function openTimeline(nf){
         <button class="modal-close" id="modalCloseBtn">✕</button>
       </div>
       <div class="entrega-status-row">
-        ${entregaBadge(e.STATUS_ENTREGA)}
+        ${entregaBadge(e.STATUS_ENTREGA, e)}
         ${origemBadge(origemDaCarga(e))}
         <button type="button" class="btn btn-sm" id="shareCardBtn" onclick="shareCardImage('${e.NR_NF}')">📤 Compartilhar</button>
         <button type="button" class="btn btn-sm" id="ocorrenciaBtn" onclick="escolherOcorrencia('${e.NR_NF}')">🚨 Abertura Oc.</button>
-        ${isAdminMode() && !e.HIST? `<button type="button" class="btn btn-sm ${e.STATUS_ENTREGA==='REALIZADO'?'':'btn-primary'}" onclick="marcarEntrega('${e.NR_NF}','${e.STATUS_ENTREGA==='REALIZADO'?'PENDENTE':'REALIZADO'}')">${e.STATUS_ENTREGA==='REALIZADO'? 'Desfazer, marcar como pendente' : '✓ Marcar como entregue'}</button>` : ''}
+        ${isAdminMode() && !e.HIST && !e.REFAT? `<button type="button" class="btn btn-sm ${e.STATUS_ENTREGA==='REALIZADO'?'':'btn-primary'}" onclick="marcarEntrega('${e.NR_NF}','${e.STATUS_ENTREGA==='REALIZADO'?'PENDENTE':'REALIZADO'}')">${e.STATUS_ENTREGA==='REALIZADO'? 'Desfazer, marcar como pendente' : '✓ Marcar como entregue'}</button>` : ''}
+        ${isAdminMode() && !e.HIST && !e.REFAT && e.STATUS_ENTREGA!=='REALIZADO'? `<button type="button" class="btn btn-sm" id="refatBtn" style="color:var(--danger);border-color:color-mix(in srgb, var(--danger) 45%, transparent);" onclick="abrirRefatura('${e.NR_NF}')">↻ Refaturado</button>` : ''}
+        ${isAdminMode() && !e.HIST && e.REFAT? `<button type="button" class="btn btn-sm" onclick="desfazerRefatura('${e.NR_NF}')">Desfazer refatura</button>` : ''}
       </div>
+      ${e.REFAT? refatInfoHtml(e.REFAT) : ''}
     </div>
     <div class="modal-body">
       <div class="mb-section">
@@ -2428,9 +2453,9 @@ function buildCardImage(e){
 
   // ---- badge de status ----
   const done = e.STATUS_ENTREGA==='REALIZADO';
-  const pillColor = done? '#16A34A' : '#D97B0A';
-  const pillBg = done? '#E9F8EF' : '#FDF1DF';
-  const pillLabel = done? 'Entregue' : 'Pendente';
+  const pillColor = e.REFAT? '#DC2626' : (done? '#16A34A' : '#D97B0A');
+  const pillBg = e.REFAT? '#FCEAEA' : (done? '#E9F8EF' : '#FDF1DF');
+  const pillLabel = e.REFAT? 'Refaturado' : (done? 'Entregue' : 'Pendente');
   cmds.push({t:'pill', x:PAD, y:y, color:pillColor, bg:pillBg, label:pillLabel});
   y += 42;
 
@@ -2812,7 +2837,7 @@ function renderVeiculos(list){
     </tr></thead>
     <tbody>${meus.map(e=>`<tr data-nf="${e.NR_NF}" style="cursor:pointer;" class="${isCargaAtrasada(e)?'row-atrasada':''}">
       ${admin?`<td class="col-sel" data-label="Selecionar" onclick="event.stopPropagation()"><input type="checkbox" class="row-select-veic" data-nf="${e.NR_NF}" ${state.selectedNFs.has(String(e.NR_NF))?'checked':''}></td>`:''}
-      <td data-label="Entrega">${entregaBadge(e.STATUS_ENTREGA)}</td>
+      <td data-label="Entrega">${entregaBadge(e.STATUS_ENTREGA, e)}</td>
       <td class="mono" data-label="Pedido">${e.PEDIDO}</td><td class="mono" data-label="NF">${e.NR_NF}</td>
       <td data-label="Cliente">${e.DS_CLIENTE}</td>
       <td data-label="Endereço" style="white-space:normal;max-width:200px;">${e.CLIENTE_END||'—'}</td><td data-label="Cidade">${e.CIDADE}/${e.UF}</td>
@@ -3196,7 +3221,7 @@ $('#darkToggle').addEventListener('click', ()=>{ isDark=!isDark; document.docume
 function currentFiltered(){ return applyFilters(ENTREGAS); }
 function exportRows(list){
   return list.map(e=>({
-    Pedido:e.PEDIDO, NotaFiscal:e.NR_NF, Romaneio:e.NR_ROMANEIO, Viagem:e.VIAGEM||'', Origem:origemDaCarga(e)||'', StatusEntrega:e.STATUS_ENTREGA,
+    Pedido:e.PEDIDO, NotaFiscal:e.NR_NF, Romaneio:e.NR_ROMANEIO, Viagem:e.VIAGEM||'', Origem:origemDaCarga(e)||'', StatusEntrega:(e.REFAT?'REFATURADO':e.STATUS_ENTREGA), ObsRefatura:e.REFAT||'',
     Cliente:e.DS_CLIENTE, CodigoCliente:e.CD_CLIENTE, Rede:e.REDE||'', CNPJ:e.CNPJ, Endereco:e.CLIENTE_END||'', Cidade:e.CIDADE, UF:e.UF,
     Motorista:e.DS_MOTORISTA, TelefoneMotorista:e.TELEFONE_MOTORISTA||'', Transportadora:e.DS_TRANSP, Placa:e.PLACA, TipoVeiculo:e.TP_VEICULO,
     ValorNF:e.VALOR_NF, DataFormacao:e.DT_FORMACAO, DataEmissao:e.DT_EMISSAO_NF, Vendedor:e.NOME_VENDEDOR,
@@ -3448,7 +3473,9 @@ function mapCsvRowToRaw(o){
     BAIXA_CANHOTO: parseFlexibleDate(o['BAIXA CANHOTO']),
     VALOR_FINANCEIRO: parseFlexibleNumber(o['VALOR FINANCEIRO']),
     BAIXA_FINANCEIRO: parseFlexibleNumber(o['BAIXA FINANCEIRO']),
-    STATUS_ENTREGA: (cleanStr(o.ENTREGA)||'').toUpperCase()==='REALIZADO' ? 'REALIZADO' : 'PENDENTE',
+    STATUS_ENTREGA: ['REALIZADO','REFATURADO'].includes((cleanStr(o.ENTREGA)||'').toUpperCase()) ? 'REALIZADO' : 'PENDENTE',
+    REFATURADO: (cleanStr(o.ENTREGA)||'').toUpperCase()==='REFATURADO',
+    REFAT_OBS: cleanStr(o.OBS_REFATURA) || '',
     REDE: detectRedeJS(cleanStr(o.DS_CLIENTE))
   };
 }
@@ -3811,10 +3838,12 @@ async function sincronizarStatusAoVivo(){
     const r = await callAppsScript({action:'listar'});
     if(!r || !r.ok || !r.status) throw new Error((r && r.error) || 'resposta inválida');
     const autoritativo = (r.v||1) >= 2; // script novo: considera todas as linhas da NF, então vale nos dois sentidos
+    const refMap = r.refat || {};
     ENTREGAS.forEach(e=>{
       const st = r.status[String(e.NR_NF)];
-      if(st==='REALIZADO') e.STATUS_ENTREGA = 'REALIZADO';
-      else if(autoritativo && st!==undefined) e.STATUS_ENTREGA = 'PENDENTE';
+      if(st==='REFATURADO'){ e.STATUS_ENTREGA = 'REALIZADO'; e.REFAT = refMap[String(e.NR_NF)] || e.REFAT || 'Refaturado'; }
+      else if(st==='REALIZADO'){ e.STATUS_ENTREGA = 'REALIZADO'; if(autoritativo) e.REFAT = ''; }
+      else if(autoritativo && st!==undefined){ e.STATUS_ENTREGA = 'PENDENTE'; e.REFAT = ''; }
     });
     aplicarMarcacoesLocais(ENTREGAS);
     const n = ENTREGAS.filter(e=>e.STATUS_ENTREGA==='REALIZADO').length;
@@ -3832,7 +3861,7 @@ async function sincronizarStatusAoVivo(){
 
 
 /* ============================================================
-   HISTÓRICO (30 dias) + FLAG DA BASE DO DIA
+   HISTÓRICO (90 dias) + FLAG DA BASE DO DIA
    ============================================================
    O Apps Script copia a Página1 para a aba "Historico" a cada hora
    (ações "historico" e "meta"). Aqui só lemos o resultado.
@@ -3840,9 +3869,11 @@ async function sincronizarStatusAoVivo(){
 let HIST_META = null, histLoadedAt = 0, histLoading = false, histErro = '';
 const HIST_TTL_MS = 5*60*1000;
 state.histDia = 'todos';
-state.histDias = 10;      // janela carregada agora (10 = rápido; 30 = completo)
-const HIST_MAX_DIAS = 30;
+state.histDias = 10;      // janela carregada agora (10 = rápido; 30; 90 = completo)
+const HIST_MAX_DIAS = 90;
+const HIST_PASSOS = [10,30,90];
 
+function proximoPassoHist(){ return HIST_PASSOS.find(d=>d>state.histDias) || 0; }
 function hojeLocalStr(){
   const d = new Date(); const p = n=>String(n).padStart(2,'0');
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
@@ -3936,16 +3967,17 @@ function renderHistorico(){
   chips.innerHTML = `<button type="button" class="hist-chip ${state.histDia==='todos'?'active':''}" data-d="todos">Todos os dias<small>${NUM(HIST.length)}</small></button>` +
     recentes.map(chipDia).join('') +
     (antigos.length ? `<select class="hist-sel ${antigos.includes(state.histDia)?'active':''}" id="histMaisDias" aria-label="Dias anteriores"><option value="">Dias anteriores…</option>${antigos.map(d=>`<option value="${d}" ${state.histDia===d?'selected':''}>${fmtDate(d)} (${porDia.get(d)})</option>`).join('')}</select>` : '') +
-    (state.histDias < HIST_MAX_DIAS ? `<button type="button" class="hist-chip hist-more" id="histCarregarMais">${histLoading?'Carregando…':'Carregar até '+HIST_MAX_DIAS+' dias'}</button>` : '');
+    (proximoPassoHist() ? `<button type="button" class="hist-chip hist-more" id="histCarregarMais">${histLoading?'Carregando…':'Carregar até '+proximoPassoHist()+' dias'}</button>` : '');
   $$('#histChips .hist-chip[data-d]').forEach(b=> b.addEventListener('click', ()=>{ state.histDia=b.dataset.d; renderHistorico(); }));
   const selMais = $('#histMaisDias'); if(selMais) selMais.addEventListener('change', ()=>{ if(selMais.value){ state.histDia=selMais.value; renderHistorico(); } });
-  const btnMais = $('#histCarregarMais'); if(btnMais) btnMais.addEventListener('click', ()=>{ state.histDias = HIST_MAX_DIAS; loadHistorico(true); });
+  const btnMais = $('#histCarregarMais'); if(btnMais) btnMais.addEventListener('click', ()=>{ state.histDias = proximoPassoHist(); loadHistorico(true); });
   let lista = HIST.filter(e=> (state.histDia==='todos' || e.PRIMEIRO_DIA===state.histDia) && matchesSearch(e, state.search));
   lista = lista.slice().sort((a,b)=> String(b.PRIMEIRO_DIA).localeCompare(String(a.PRIMEIRO_DIA)) || String(b.NR_NF).localeCompare(String(a.NR_NF)));
   const MAX = 300;
   titulo.textContent = state.histDia==='todos' ? 'Todas as cargas guardadas' : `Cargas que entraram em ${fmtDate(state.histDia)}`;
-  const ent = lista.filter(e=>e.STATUS_ENTREGA==='REALIZADO').length;
-  sub.textContent = `${NUM(lista.length)} NF${lista.length===1?'':'s'} · ${NUM(ent)} entregue${ent===1?'':'s'} · ${NUM(lista.length-ent)} pendente${lista.length-ent===1?'':'s'}${lista.length>MAX?` · mostrando as ${MAX} primeiras (refine pela busca)`:''}`;
+  const refN = lista.filter(e=>e.REFAT).length;
+  const ent = lista.filter(e=>e.STATUS_ENTREGA==='REALIZADO' && !e.REFAT).length;
+  sub.textContent = `${NUM(lista.length)} NF${lista.length===1?'':'s'} · ${NUM(ent)} entregue${ent===1?'':'s'} · ${NUM(lista.length-ent-refN)} pendente${lista.length-ent-refN===1?'':'s'}${refN?` · ${NUM(refN)} refaturada${refN===1?'':'s'}`:''}${lista.length>MAX?` · mostrando as ${MAX} primeiras (refine pela busca)`:''}`;
   if(!lista.length){ body.innerHTML = '<tr><td colspan="8" style="padding:20px;">Nenhuma carga encontrada com esse filtro/busca.</td></tr>'; $('#histLegend').innerHTML=''; return; }
   body.innerHTML = lista.slice(0,MAX).map(e=>`<tr data-nf="${escapeHtml(String(e.NR_NF))}" style="cursor:pointer;" class="${rowStatusCls(e)}">
     <td data-label="Entrou em">${e.PRIMEIRO_DIA?fmtDate(e.PRIMEIRO_DIA):'—'}</td>
@@ -3955,7 +3987,7 @@ function renderHistorico(){
     <td data-label="Cidade">${escapeHtml(e.CIDADE||'')}/${escapeHtml(e.UF||'')}</td>
     <td data-label="Motorista / Placa">${escapeHtml(e.DS_MOTORISTA||'')} · ${escapeHtml(e.PLACA||'')}</td>
     <td class="strong" data-label="Valor">${BRL(e.VALOR_NF)}</td>
-    <td data-label="Entrega">${entregaBadge(e.STATUS_ENTREGA)}</td></tr>`).join('');
+    <td data-label="Entrega">${entregaBadge(e.STATUS_ENTREGA, e)}</td></tr>`).join('');
   $$('#histBody tr[data-nf]').forEach(tr=> tr.addEventListener('click', ()=>openTimeline(tr.dataset.nf)));
   $('#histLegend').innerHTML = statusLegendMini();
 }
@@ -4022,6 +4054,85 @@ $('#adminLoginForm').addEventListener('submit', async (e)=>{
   }
 });
 setAdminUI();
+
+/* ---------- REFATURA ----------
+   Baixa a NF como "REFATURADO" (pedido refaturado: revenda, troca de cliente etc.).
+   Grava ENTREGA = REFATURADO + OBS_REFATURA na planilha (Página1 e Historico). */
+function refatInfoHtml(txt){
+  const linhas = String(txt||'').split(' | ').filter(Boolean).map(l=>`<span class="ln">${escapeHtml(l)}</span>`).join('');
+  return `<div class="refat-info"><b>↻ Pedido refaturado</b>${linhas}</div>`;
+}
+function fecharRefatura(){ const o=document.getElementById('refatDlg'); if(o) o.remove(); }
+function abrirRefatura(nf){
+  if(!isAdminMode()) return;
+  const e = findEntrega(nf); if(!e) return;
+  fecharRefatura();
+  const ov = document.createElement('div');
+  ov.className='oc-ov'; ov.id='refatDlg';
+  ov.innerHTML = `<div class="oc-box" role="dialog" aria-modal="true">
+    <h3>↻ Refaturar pedido</h3>
+    <p>NF ${escapeHtml(String(e.NR_NF))} · ${escapeHtml(e.DS_CLIENTE||'')} · ${BRL(e.VALOR_NF)}</p>
+    <label class="rf-field"><span>Motivo</span>
+      <select id="rfTipo"><option>Revenda</option><option>Troca de cliente</option><option>Mesmo cliente, novo faturamento</option><option>Outro</option></select></label>
+    <div class="rf-row">
+      <label class="rf-field" style="flex:0 0 34%;"><span>Código do cliente</span><input id="rfCod" inputmode="numeric" placeholder="Ex.: 012345/01" autocomplete="off"></label>
+      <label class="rf-field"><span>Nome do cliente</span><input id="rfNome" placeholder="Para quem foi refaturado" autocomplete="off"></label>
+    </div>
+    <label class="rf-field"><span>Endereço (se for o caso)</span><input id="rfEnd" placeholder="Rua, número, cidade" autocomplete="off"></label>
+    <label class="rf-field"><span>Observações</span><textarea id="rfObs" placeholder="Considerações para o financeiro, nº da nova NF, etc."></textarea></label>
+    <p class="rf-err" id="rfErr"></p>
+    <div class="rf-actions"><button type="button" class="btn" id="rfCancel">Cancelar</button><button type="button" class="btn btn-primary" id="rfOk">Salvar como refatura</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', ev=>{ if(ev.target===ov) fecharRefatura(); });
+  ov.querySelector('#rfCancel').onclick = fecharRefatura;
+  ov.querySelector('#rfOk').onclick = ()=> confirmarRefatura(nf);
+  setTimeout(()=>{ const i=ov.querySelector('#rfCod'); if(i) i.focus(); }, 50);
+}
+function montarObsRefatura(){
+  const v = id=>(document.getElementById(id)||{value:''}).value.replace(/[|\n\r]+/g,' ').trim();
+  const partes = ['Motivo: '+v('rfTipo')];
+  if(v('rfCod'))  partes.push('Cód. cliente: '+v('rfCod'));
+  if(v('rfNome')) partes.push('Cliente: '+v('rfNome'));
+  if(v('rfEnd'))  partes.push('Endereço: '+v('rfEnd'));
+  if(v('rfObs'))  partes.push('Obs: '+v('rfObs'));
+  return {texto: partes.join(' | '), temDados: !!(v('rfCod')||v('rfNome')||v('rfEnd')||v('rfObs'))};
+}
+async function confirmarRefatura(nf){
+  const o = montarObsRefatura();
+  const err = document.getElementById('rfErr');
+  if(!o.temDados){ err.textContent='Preencha pelo menos o código/nome do cliente ou uma observação.'; err.style.display='block'; return; }
+  err.style.display='none';
+  const btn = document.getElementById('rfOk'); btn.disabled = true; btn.textContent = 'Salvando…';
+  const ok = await gravarRefatura(nf, o.texto, false);
+  if(ok) fecharRefatura(); else { btn.disabled=false; btn.textContent='Salvar como refatura'; }
+}
+async function desfazerRefatura(nf){
+  if(!confirm('Desfazer a refatura e voltar a NF para pendente?')) return;
+  await gravarRefatura(nf, '', true);
+}
+async function gravarRefatura(nf, obs, desfazer){
+  try{
+    const r = await callAppsScript({action:'refaturar', nf:String(nf), obs:obs, desfazer: desfazer?'1':'', senha:adminSenha});
+    if(r.ok){
+      const e = findEntrega(nf);
+      if(e){ e.STATUS_ENTREGA = desfazer?'PENDENTE':'REALIZADO'; e.REFAT = desfazer?'':obs; }
+      registrarMarcacaoLocal(nf, desfazer?'PENDENTE':'REALIZADO', desfazer?'':obs);
+      toast(desfazer? 'Refatura desfeita — NF voltou para pendente' : 'NF marcada como refaturada');
+      render();
+      if($('#modalOverlay').classList.contains('open')) openTimeline(nf);
+      return true;
+    }
+    if(r.error==='Senha incorreta.'){
+      adminSenha = null; try{ sessionStorage.removeItem('portalAdminSenha'); }catch(_){}
+      setAdminUI(); toast('Sua sessão de administrador expirou. Entre novamente.');
+    } else if(/ação|action|inválid/i.test(r.error||'')){
+      toast('O Apps Script ainda não tem a ação de refatura — cole o bloco novo e reimplante.');
+    } else toast('Não foi possível salvar: ' + (r.error||'erro desconhecido'));
+  }catch(err){ console.error(err); toast('Falha de conexão ao salvar a refatura. Tente de novo.'); }
+  return false;
+}
+window.abrirRefatura = abrirRefatura; window.desfazerRefatura = desfazerRefatura;
 
 // Marca uma NF como REALIZADO/PENDENTE — usado pelo botão dentro da linha do tempo
 async function marcarEntrega(nf, novoStatus){
