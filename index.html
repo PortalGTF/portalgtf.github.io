@@ -815,6 +815,9 @@ html.dark .origem-ap{color:#7FB0FF;}
 .veic-sec-tit .origem-badge{font-size:13px;padding:4px 12px;}
 .veic-sec-cnt{font-weight:600;color:var(--ink-600);font-size:12.5px;}
 .veic-sec-az{font-size:11.5px;color:var(--ink-400);white-space:nowrap;}
+.hist-sel{border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;max-width:100%;}
+.hist-sel.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.hist-more{border-style:dashed;color:var(--brand-dark);}
 .hist-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
 .hist-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;}
 .hist-chip small{color:var(--ink-600);font-weight:500;margin-left:4px;}
@@ -1069,7 +1072,7 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
       <button class="nav-item" data-view="redes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="6" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="18" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 7.2 10.5 16M15.8 7.2 13.5 16M8.6 6h6.8" stroke="currentColor" stroke-width="1.7"/></svg>Redes<span class="cnt" id="cntRedes">0</span></button>
       <button class="nav-item" data-view="veiculos"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 16V6a1 1 0 0 1 1-1h9v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 9h4l4 4v3h-8V9Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.6" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="17" r="1.6" stroke="currentColor" stroke-width="1.7"/></svg>Veículos<span class="cnt" id="cntVeiculos">0</span></button>
       <button class="nav-item" data-view="status"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 11.5 11 13.5 15.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg>Status de Entregas</button>
-      <button class="nav-item" data-view="historico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico (10 dias)</button>
+      <button class="nav-item" data-view="historico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico (30 dias)</button>
 
       <div class="filters-wrap" id="filtersWrap">
         <div class="filters-head"><span>Filtros</span><button id="clearFiltersBtn">Limpar</button></div>
@@ -1297,7 +1300,7 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
             <!-- ===================== HISTÓRICO ===================== -->
       <section class="view" id="view-historico">
         <div class="view-head">
-          <div><h1>Histórico de cargas</h1><p>Cargas dos últimos 10 dias, guardadas automaticamente. Use a busca do topo (NF, cliente, placa…) ou escolha o dia em que a carga entrou na planilha.</p></div>
+          <div><h1>Histórico de cargas</h1><p>Cargas dos últimos 30 dias, guardadas automaticamente (abre com os 10 mais recentes para ser rápido). Use a busca do topo (NF, cliente, placa…) ou escolha o dia em que a carga entrou na planilha.</p></div>
         </div>
         <div class="hist-chips" id="histChips"></div>
         <div class="panel">
@@ -3829,7 +3832,7 @@ async function sincronizarStatusAoVivo(){
 
 
 /* ============================================================
-   HISTÓRICO (10 dias) + FLAG DA BASE DO DIA
+   HISTÓRICO (30 dias) + FLAG DA BASE DO DIA
    ============================================================
    O Apps Script copia a Página1 para a aba "Historico" a cada hora
    (ações "historico" e "meta"). Aqui só lemos o resultado.
@@ -3837,6 +3840,8 @@ async function sincronizarStatusAoVivo(){
 let HIST_META = null, histLoadedAt = 0, histLoading = false, histErro = '';
 const HIST_TTL_MS = 5*60*1000;
 state.histDia = 'todos';
+state.histDias = 10;      // janela carregada agora (10 = rápido; 30 = completo)
+const HIST_MAX_DIAS = 30;
 
 function hojeLocalStr(){
   const d = new Date(); const p = n=>String(n).padStart(2,'0');
@@ -3889,7 +3894,7 @@ async function loadHistorico(force){
   histLoading = true; histErro = '';
   if(state.view==='historico') renderHistorico();
   try{
-    const r = await callAppsScript({action:'historico'});
+    const r = await callAppsScript({action:'historico', dias: state.histDias});
     if(!r || !r.ok || !r.headers || !r.rows) throw new Error((r&&r.error)||'resposta inválida (o Apps Script foi reimplantado com a ação "historico"?)');
     const headers = r.headers.map(h=>String(h).trim());
     const priIdx = headers.indexOf('PRIMEIRO_DIA'), diaIdx = headers.indexOf('DIA_BASE');
@@ -3926,9 +3931,15 @@ function renderHistorico(){
   const dias = Array.from(porDia.keys()).sort().reverse();
   if(state.histDia!=='todos' && !porDia.has(state.histDia)) state.histDia='todos';
   const hoje = hojeLocalStr();
+  const VIS = 10, recentes = dias.slice(0,VIS), antigos = dias.slice(VIS);
+  const chipDia = d=>`<button type="button" class="hist-chip ${state.histDia===d?'active':''}" data-d="${d}">${d===hoje?'Hoje · ':''}${d==='—'?'—':fmtDate(d).slice(0,5)}<small>${NUM(porDia.get(d))}</small></button>`;
   chips.innerHTML = `<button type="button" class="hist-chip ${state.histDia==='todos'?'active':''}" data-d="todos">Todos os dias<small>${NUM(HIST.length)}</small></button>` +
-    dias.map(d=>`<button type="button" class="hist-chip ${state.histDia===d?'active':''}" data-d="${d}">${d===hoje?'Hoje · ':''}${d==='—'?'—':fmtDate(d).slice(0,5)}<small>${NUM(porDia.get(d))}</small></button>`).join('');
-  $$('#histChips .hist-chip').forEach(b=> b.addEventListener('click', ()=>{ state.histDia=b.dataset.d; renderHistorico(); }));
+    recentes.map(chipDia).join('') +
+    (antigos.length ? `<select class="hist-sel ${antigos.includes(state.histDia)?'active':''}" id="histMaisDias" aria-label="Dias anteriores"><option value="">Dias anteriores…</option>${antigos.map(d=>`<option value="${d}" ${state.histDia===d?'selected':''}>${fmtDate(d)} (${porDia.get(d)})</option>`).join('')}</select>` : '') +
+    (state.histDias < HIST_MAX_DIAS ? `<button type="button" class="hist-chip hist-more" id="histCarregarMais">${histLoading?'Carregando…':'Carregar até '+HIST_MAX_DIAS+' dias'}</button>` : '');
+  $$('#histChips .hist-chip[data-d]').forEach(b=> b.addEventListener('click', ()=>{ state.histDia=b.dataset.d; renderHistorico(); }));
+  const selMais = $('#histMaisDias'); if(selMais) selMais.addEventListener('change', ()=>{ if(selMais.value){ state.histDia=selMais.value; renderHistorico(); } });
+  const btnMais = $('#histCarregarMais'); if(btnMais) btnMais.addEventListener('click', ()=>{ state.histDias = HIST_MAX_DIAS; loadHistorico(true); });
   let lista = HIST.filter(e=> (state.histDia==='todos' || e.PRIMEIRO_DIA===state.histDia) && matchesSearch(e, state.search));
   lista = lista.slice().sort((a,b)=> String(b.PRIMEIRO_DIA).localeCompare(String(a.PRIMEIRO_DIA)) || String(b.NR_NF).localeCompare(String(a.NR_NF)));
   const MAX = 300;
