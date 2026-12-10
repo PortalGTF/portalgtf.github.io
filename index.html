@@ -473,6 +473,9 @@ table.data-table td.strong{color:var(--ink-900);font-weight:600;}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink-900);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:200;display:flex;align-items:center;gap:9px;}
 
 /* ---------- Badge de status de entrega (REALIZADO/PENDENTE) — versão sofisticada ---------- */
+.mail-flag{display:inline-flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb, var(--brand) 40%, transparent);background:color-mix(in srgb, var(--brand) 9%, var(--surface));color:var(--brand-dark,var(--brand));border-radius:7px;padding:2px 6px;font:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;margin:0 0 4px;line-height:1.35;}
+.mail-flag:hover{background:color-mix(in srgb, var(--brand) 18%, var(--surface));}
+.mail-flag svg{flex:none;}
 .row-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
 .row-acts button{border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:8px;padding:4px 8px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.3;}
 .row-acts button:hover{background:var(--surface-2);}
@@ -1050,7 +1053,7 @@ tr.row-atrasada td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb, var(-
     <div class="admin-modal-icon" style="background:var(--ok-bg);color:var(--ok);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <h3>Notificar venda PIX</h3>
+    <h3 id="pixEmailTitle">Notificar venda PIX</h3>
     <p id="pixEmailIntro" style="font-size:12.5px;color:var(--ink-600);line-height:1.5;margin-bottom:14px;"></p>
     <div id="pixEmailList" style="text-align:left;max-height:180px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin-bottom:14px;"></div>
     <div style="font-size:11.5px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:9px 11px;margin-bottom:16px;text-align:left;line-height:1.55;">
@@ -2135,7 +2138,7 @@ function buildDeliveryCard(e){
         <div class="dc-field"><span>Transportadora</span><b>${e.DS_TRANSP}</b></div>
         <div class="dc-field"><span>Placa</span><b class="mono">${e.PLACA}</b></div>
         <div class="dc-field"><span>Veículo</span><b>${e.TP_VEICULO}</b></div>
-        <div class="dc-field" style="grid-column:1/-1;"><span>Valor NF</span><b>${BRL(e.VALOR_NF)}</b></div>
+        <div class="dc-field" style="grid-column:1/-1;"><span>Valor NF</span><b>${BRL(e.VALOR_NF)}</b>${mailFlagHtml(e)}</div>
         <div class="dc-field" style="grid-column:1/-1;"><span>Tipo de pagamento</span><b>${e.COND_PGTO_CLIENTE||'—'}</b></div>
       </div>
       ${e.temObservacao? `<div class="dc-obs"><span>📝 Observação (prazo/horário de entrega)</span>${e.OBSERVACAO_PEDIDO}</div>` : ''}
@@ -2264,15 +2267,15 @@ function renderTable(list){
         <td style="white-space:normal;max-width:108px;"><div class="cell-multi"><span class="l0">${e.NOME_VENDEDOR}${vendedorWaBtn(e.NOME_VENDEDOR)}</span><span class="l1">${e.DS_CLIENTE}${e.temObservacao?` <span title="${escapeHtml(e.OBSERVACAO_PEDIDO)}" style="cursor:help;">📝</span>`:''}</span><span class="l2">Cód: ${e.CD_CLIENTE}${e.REDE?(' · '+e.REDE):''}</span></div></td>
         <td style="white-space:normal;max-width:102px;"><div class="cell-multi"><span class="l1" style="font-weight:500;">${e.CLIENTE_END||'—'}</span><span class="l2">${e.CIDADE} / ${e.UF}</span></div></td>
         <td style="white-space:normal;max-width:113px;"><div class="cell-multi"><span class="l1">${e.DS_MOTORISTA}${waBtn(e.TELEFONE_MOTORISTA, e.DS_MOTORISTA)}</span><span class="l2">${e.DS_TRANSP}</span><span class="l2 mono">${e.PLACA} · ${e.TP_VEICULO}</span></div></td>
-        <td style="white-space:normal;max-width:80px;"><div class="cell-multi"><span class="l1 strong" style="white-space:nowrap;">${BRL(e.VALOR_NF)}</span><span class="l2">${e.COND_PGTO_CLIENTE||'—'}</span></div></td>
+        <td style="white-space:normal;max-width:80px;"><div class="cell-multi">${mailFlagHtml(e)}<span class="l1 strong" style="white-space:nowrap;">${BRL(e.VALOR_NF)}</span><span class="l2">${e.COND_PGTO_CLIENTE||'—'}</span></div></td>
       </tr>`).join('');
     $$('#tblBody tr').forEach(tr=> tr.addEventListener('click', ()=> openTimeline(tr.dataset.nf)) );
     $$('#tblBody .row-select').forEach(chk=> chk.addEventListener('change', onRowSelectChange));
-    bindRowActions(tbody);
+    bindRowActions(tbody); bindMailFlags(tbody);
 
     cardsBox.innerHTML = pageItems.map(buildDeliveryCard).join('');
     $$('#entregasCards .delivery-card').forEach(c=> c.addEventListener('click', ()=> openTimeline(c.dataset.nf)) );
-    bindRowActions(cardsBox);
+    bindRowActions(cardsBox); bindMailFlags(cardsBox);
     $$('#entregasCards .row-select').forEach(chk=> chk.addEventListener('change', onRowSelectChange));
   }
 
@@ -2398,6 +2401,7 @@ function openTimeline(nf){
         ${isAdminMode() && !e.HIST && !e.REFAT? `<button type="button" class="btn btn-sm ${e.STATUS_ENTREGA==='REALIZADO'?'':'btn-primary'}" onclick="marcarEntrega('${e.NR_NF}','${e.STATUS_ENTREGA==='REALIZADO'?'PENDENTE':'REALIZADO'}')">${e.STATUS_ENTREGA==='REALIZADO'? 'Desfazer, marcar como pendente' : '✓ Marcar como entregue'}</button>` : ''}
         ${isAdminMode() && !e.HIST && !e.REFAT && e.STATUS_ENTREGA!=='REALIZADO'? `<button type="button" class="btn btn-sm" id="refatBtn" style="color:var(--danger);border-color:color-mix(in srgb, var(--danger) 45%, transparent);" onclick="abrirRefatura('${e.NR_NF}')">↻ Refaturado</button>` : ''}
         ${isAdminMode() && !e.HIST && e.REFAT? `<button type="button" class="btn btn-sm" onclick="desfazerRefatura('${e.NR_NF}')">Desfazer refatura</button>` : ''}
+        ${isAdminMode()? `<button type="button" class="btn btn-sm" onclick="abrirEmailComprovante('${e.NR_NF}')">✉ E-mail comprovante</button>` : ''}
       </div>
       ${e.REFAT? refatInfoHtml(e.REFAT) : ''}
     </div>
@@ -4289,9 +4293,12 @@ function pixEmailBody(items){
 }
 
 let pixEmailItems = [];
-function openPixEmailModal(items){
+function openPixEmailModal(items, manual){
   pixEmailItems = items;
-  $('#pixEmailIntro').textContent = items.length===1
+  $('#pixEmailTitle').textContent = manual ? 'E-mail comprovante' : 'Notificar venda PIX';
+  $('#pixEmailIntro').textContent = manual
+    ? `Enviar o e-mail de comprovante da NF ${items[0].NR_NF} (${items[0].DS_CLIENTE}) ao financeiro, mesmo que a forma de pagamento não esteja como PIX ou a entrega ainda não tenha sido baixada.`
+    : items.length===1
     ? `A entrega da NF ${items[0].NR_NF} (${items[0].DS_CLIENTE}) é uma venda PIX/à vista. Deseja notificar o financeiro por e-mail?`
     : `${items.length} entregas marcadas agora são vendas PIX/à vista. Deseja notificar o financeiro por e-mail?`;
   $('#pixEmailList').innerHTML = items.map(e=>
@@ -4300,6 +4307,20 @@ function openPixEmailModal(items){
     </div>`).join('');
   $('#pixEmailOverlay').classList.add('open');
 }
+/* E-mail comprovante manual: vale para QUALQUER NF (baixada ou não, PIX ou não),
+   com os mesmos destinatários, cópias e regras do e-mail automático. */
+function mailFlagHtml(e){
+  if(!isAdminMode()) return '';
+  return `<button type="button" class="mail-flag" data-mailnf="${escapeHtml(String(e.NR_NF))}" title="Enviar e-mail comprovante ao financeiro (qualquer NF)">➜ E-mail comprovante</button>`;
+}
+function abrirEmailComprovante(nf){
+  const e = findEntrega(nf); if(!e) return;
+  openPixEmailModal([e], true);
+}
+function bindMailFlags(root){
+  (root||document).querySelectorAll('[data-mailnf]').forEach(b=> b.addEventListener('click', ev=>{ ev.stopPropagation(); abrirEmailComprovante(b.dataset.mailnf); }));
+}
+window.abrirEmailComprovante = abrirEmailComprovante;
 function closePixEmailModal(){ $('#pixEmailOverlay').classList.remove('open'); pixEmailItems = []; }
 $('#pixEmailSkipBtn').addEventListener('click', closePixEmailModal);
 $('#pixEmailOverlay').addEventListener('click', e=>{ if(e.target.id==='pixEmailOverlay') closePixEmailModal(); });
